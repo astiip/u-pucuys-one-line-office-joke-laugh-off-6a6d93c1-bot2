@@ -21,8 +21,11 @@ JOKE = (
 def main():
     joke = JOKE.strip()
 
-    # Gate: one line, 1-200 characters, ASCII only.
+    # Gate: one line, 1-200 characters, ASCII only, clean single spacing,
+    # and ending in terminal punctuation so the punchline lands.
     assert "\n" not in joke, "joke must be a single line"
+    assert joke == " ".join(joke.split()), "joke must have clean single spacing"
+    assert joke[-1] in ".!?", "joke must end in terminal punctuation"
     assert 1 <= len(joke) <= 200, f"joke length {len(joke)} out of range 1-200"
     assert joke.isascii(), "joke must be ASCII only"
 
